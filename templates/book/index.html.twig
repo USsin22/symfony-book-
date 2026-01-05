@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Book Index{% endblock %}
+
+{% block body %}
+    <h1>Book List</h1>
+    <ul>
+        {% for book in books %}
+            <li>
+                {{ book.titre }}
+                <a href="{{ path('book_show', {'id': book.id}) }}">View</a>
+            </li>
+        {% else %}
+            <li>No books found</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
